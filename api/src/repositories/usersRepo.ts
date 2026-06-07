@@ -191,6 +191,24 @@ export class UsersRepository {
   }
 }
 
-export function getUsersRepository(): UsersRepository {
-  return new UsersRepository(getDatabase());
+// Factory function to create repository instance
+export async function createUsersRepository(
+  isTest: boolean = false,
+): Promise<UsersRepository> {
+  const db = await getDatabase(isTest);
+  return new UsersRepository(db);
+}
+
+// Singleton instance for default usage
+let usersRepo: UsersRepository | null = null;
+
+export async function getUsersRepository(isTest: boolean = false): Promise<UsersRepository> {
+  const isTestEnv = isTest || process.env.NODE_ENV === 'test' || process.env.VITEST === 'true';
+  if (isTestEnv) {
+    return createUsersRepository(true);
+  }
+  if (!usersRepo) {
+    usersRepo = await createUsersRepository(false);
+  }
+  return usersRepo;
 }

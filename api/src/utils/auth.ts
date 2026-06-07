@@ -2,24 +2,30 @@
  * Authentication utilities for JWT and password hashing
  */
 
-import jwt from 'jsonwebtoken';
-import bcrypt from 'bcryptjs';
+import jwt, { SignOptions } from 'jsonwebtoken';
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const bcrypt = require('bcryptjs');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'development-secret-change-in-production';
-const JWT_EXPIRATION = process.env.JWT_EXPIRATION || '24h';
+const JWT_SECRET = (process.env.JWT_SECRET || 'development-secret-change-in-production') as string;
+// Parse expiration to seconds (default 24h = 86400s)
+const JWT_EXPIRATION_SECONDS = 86400; // 24 hours in seconds
 const BCRYPT_ROUNDS = 12;
 
 /**
  * Generate a JWT token for a user
  */
 export function generateToken(userId: number, email: string): string {
+  const options: SignOptions = {
+    expiresIn: JWT_EXPIRATION_SECONDS,
+  };
+
   return jwt.sign(
     {
       userId,
       email,
     },
     JWT_SECRET,
-    { expiresIn: JWT_EXPIRATION }
+    options
   );
 }
 

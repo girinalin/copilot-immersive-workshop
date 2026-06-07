@@ -6,6 +6,9 @@ import Footer from './components/Footer';
 import Products from './components/entity/product/Products';
 import Cart from './components/entity/cart/Cart';
 import Login from './components/Login';
+import Register from './components/Register';
+import Profile from './components/Profile';
+import ProfileEdit from './components/ProfileEdit';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
@@ -29,6 +32,9 @@ function ThemedApp() {
             <Route path="/products" element={<Products />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile/edit" element={<ProfileEdit />} />
             <Route path="/admin/products" element={<AdminProducts />} />
           </Routes>
         </main>

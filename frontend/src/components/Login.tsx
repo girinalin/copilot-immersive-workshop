@@ -92,6 +92,13 @@ export default function Login() {
             Login
           </button>
         </form>
+
+        <p className={`text-center ${darkMode ? 'text-gray-400' : 'text-gray-600'} mt-6`}>
+          Don't have an account?{' '}
+          <a href="/register" className="text-primary hover:underline">
+            Create one
+          </a>
+        </p>
       </div>
     </div>
   );

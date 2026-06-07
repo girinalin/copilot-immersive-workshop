@@ -2,6 +2,7 @@ import express from 'express';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import cors from 'cors';
+import path from 'path';
 import deliveryRoutes from './routes/delivery';
 import orderDetailDeliveryRoutes from './routes/orderDetailDelivery';
 import productRoutes from './routes/product';
@@ -10,6 +11,8 @@ import orderRoutes from './routes/order';
 import branchRoutes from './routes/branch';
 import headquartersRoutes from './routes/headquarters';
 import supplierRoutes from './routes/supplier';
+import authRoutes from './routes/auth';
+import userRoutes from './routes/user';
 import { initializeDatabase } from './init-db';
 import { errorHandler } from './utils/errors';
 
@@ -74,6 +77,9 @@ app.get('/api-docs.json', (req, res) => {
 
 app.use(express.json());
 
+// Serve uploaded profile pictures statically
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+
 app.use('/api/deliveries', deliveryRoutes);
 app.use('/api/order-detail-deliveries', orderDetailDeliveryRoutes);
 app.use('/api/products', productRoutes);
@@ -82,6 +88,10 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/branches', branchRoutes);
 app.use('/api/headquarters', headquartersRoutes);
 app.use('/api/suppliers', supplierRoutes);
+
+// Auth and user routes
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 
 app.get('/', (req, res) => {
   res.send('Hello, world!');

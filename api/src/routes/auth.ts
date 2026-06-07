@@ -82,7 +82,7 @@ router.post('/register', async (req: Request, res: Response) => {
       return;
     }
 
-    const usersRepo = getUsersRepository();
+    const usersRepo = await getUsersRepository();
 
     // Check if email already exists
     const existingUser = await usersRepo.findByEmail(email);
@@ -158,7 +158,7 @@ router.post('/login', async (req: Request, res: Response) => {
       return;
     }
 
-    const usersRepo = getUsersRepository();
+    const usersRepo = await getUsersRepository();
 
     // Find user by email
     const user = await usersRepo.findByEmail(email);
@@ -222,7 +222,7 @@ router.post('/login', async (req: Request, res: Response) => {
  */
 router.get('/me', authenticateToken, async (req: Request, res: Response) => {
   try {
-    const usersRepo = getUsersRepository();
+    const usersRepo = await getUsersRepository();
     const user = await usersRepo.findById(req.user!.userId);
 
     if (!user) {
